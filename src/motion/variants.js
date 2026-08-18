@@ -28,11 +28,17 @@ export const stagger = (staggerChildren = 0.08, delayChildren = 0) => ({
   show: { transition: { staggerChildren, delayChildren } },
 });
 
-/** Page-to-page transition for the routed <main>. */
+/**
+ * Page-to-page transition for the routed <main>.
+ *
+ * Entrance only — there is deliberately no `exit`. Exit animations require
+ * <AnimatePresence mode="wait">, which blocks the incoming page until the
+ * outgoing one reports completion, and a report that never arrives wedges the
+ * router permanently. See the comment in App.jsx.
+ */
 export const pageTransition = {
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.28, ease: 'easeIn' } },
 };
 
 /** Default viewport config: fire once, a third of the way in. */

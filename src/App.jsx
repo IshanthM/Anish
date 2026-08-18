@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { useHashRoute, ROUTES } from './router';
 import { useCalmMotion } from './motion/useCalmMotion';
 import { pageTransition } from './motion/variants';
@@ -68,19 +68,24 @@ export default function App() {
 
       <p ref={statusRef} className="visually-hidden" role="status" aria-live="polite" />
 
+      {/* Entrance-only page transition, deliberately without <AnimatePresence>.
+          With mode="wait" the incoming page cannot mount until the outgoing
+          one's exit animation reports completion — and when that report never
+          arrives the router wedges permanently: the URL and title update but
+          the old page stays on screen forever, for every subsequent navigation.
+          Trading a ~0.28s exit fade for a swap that cannot deadlock is the
+          right side of that bargain. React replaces the keyed subtree
+          immediately and the new page animates in. */}
       <main id="main" ref={mainRef} tabIndex={-1}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={route}
-            initial={calm ? false : pageTransition.initial}
-            animate={pageTransition.animate}
-            exit={calm ? { opacity: 1 } : pageTransition.exit}
-          >
-            <PageShell route={route} shouldFocus={userNavigated} statusRef={statusRef} calm={calm}>
-              <Page navigate={navigate} />
-            </PageShell>
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={route}
+          initial={calm ? false : pageTransition.initial}
+          animate={pageTransition.animate}
+        >
+          <PageShell route={route} shouldFocus={userNavigated} statusRef={statusRef} calm={calm}>
+            <Page navigate={navigate} />
+          </PageShell>
+        </motion.div>
       </main>
 
       <Footer />
