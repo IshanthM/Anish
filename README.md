@@ -26,7 +26,13 @@ anywhere; `npm run preview` serves that build.
 | `src/components/Reveal.jsx` | In-view reveal primitive |
 | `src/pages/` | Home, Volunteering, Contact |
 | `src/styles/tokens.css` | Palette, type and geometry tokens |
-| `legacy/` | The previous vanilla HTML/CSS/JS version, kept for reference |
+
+The previous vanilla HTML/CSS/JS build is not in the working tree, but it is preserved in the
+first commit and can be restored at any time:
+
+```bash
+git checkout 7d84cb7 -- legacy/
+```
 
 ## Motion, and how to turn it off
 
@@ -67,9 +73,12 @@ Nothing here pretends to be finished when it isn't:
 
 - **Images** — `<PlaceholderImage>` renders a labelled, correctly-proportioned box. Pass `src` and
   `alt` to swap in a real photograph; that is the only change needed per slot.
-- **Volunteering links** — the four role buttons carry a visible PLACEHOLDER chip and a
-  `TODO: replace with real volunteering link` comment. They do not navigate; clicking one announces
-  that sign-up isn't available yet.
+- **Volunteering links** — each of the four role cards is written out separately in
+  `src/pages/Volunteering.jsx` with its own `TODO: replace with real volunteering link` comment
+  directly above it. They carry a visible PLACEHOLDER chip and do not navigate; clicking one
+  announces that sign-up isn't available yet. Pass a real `href` to an `<OppCard>` and it leaves
+  placeholder mode automatically — the chip, the click-blocking and the screen-reader warning all
+  fall away with it.
 - **Statistics** — the homepage stat strip shows `—` rather than invented numbers.
 - **Footer copyright** — marked as a placeholder line.
 
